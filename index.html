@@ -3,303 +3,422 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vyntra Creative Studio — Digital Marketing Launching Jan 1, 2027</title>
+    <title>Vyntra Creative Studio — Something Creative Is Coming | 01.01.2027</title>
     <meta
       name="description"
-      content="Vyntra Creative Studio — A digital marketing studio built for paid media, brand & social systems, SEO, and conversion growth. Launching January 1, 2027."
+      content="Vyntra Creative Studio — Creativity Meets Strategy. Digital marketing, creative branding, and social media management. Officially launching January 1, 2027."
     />
-    <meta name="theme-color" content="#2d0e13" />
+    <meta name="theme-color" content="#f8f4ed" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="page-shell">
-      <section class="launch-section" aria-labelledby="hero-title">
-        <!-- Layered atmospheric & interactive liquid-signal backdrop -->
-        <div class="bg-base" aria-hidden="true"></div>
-        <canvas class="signal-canvas" id="signalCanvas" aria-hidden="true"></canvas>
-        <div class="bg-glow" id="bgGlow" aria-hidden="true"></div>
-        <div class="bg-grid" aria-hidden="true"></div>
+      <section class="hero-stage" aria-labelledby="main-headline">
+        <!-- Soft bright mesh background & subtle creative dot-grid -->
+        <div class="bg-mesh" aria-hidden="true">
+          <span class="orb orb-violet"></span>
+          <span class="orb orb-pink"></span>
+          <span class="orb orb-cream"></span>
+        </div>
+        <div class="bg-dots" aria-hidden="true"></div>
         <div class="bg-grain" aria-hidden="true"></div>
 
-        <!-- Editorial corner registration marks -->
-        <span class="crop-mark crop-tl" aria-hidden="true"></span>
-        <span class="crop-mark crop-tr" aria-hidden="true"></span>
-        <span class="crop-mark crop-bl" aria-hidden="true"></span>
-        <span class="crop-mark crop-br" aria-hidden="true"></span>
+        <!-- =======================================================
+             IMMERSIVE CREATIVE ANIMATED BACKGROUND COLLAGE
+             All digital-marketing artifacts frame the airy hero
+        ======================================================== -->
+        <div class="collage-layer" id="collageLayer" aria-hidden="true">
+          <!-- Graphic Design Elements: rotating sparkles & bezier pen path -->
+          <svg class="gfx-spark spark-1" viewBox="0 0 40 40" fill="none">
+            <path d="M20 2 L23.5 16.5 L38 20 L23.5 23.5 L20 38 L16.5 23.5 L2 20 L16.5 16.5 Z" fill="url(#sg1)" />
+            <defs>
+              <linearGradient id="sg1" x1="0" y1="0" x2="40" y2="40">
+                <stop stop-color="#8b5cf6" />
+                <stop offset="1" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg class="gfx-spark spark-2" viewBox="0 0 32 32" fill="none">
+            <path d="M16 1 L19 13 L31 16 L19 19 L16 31 L13 19 L1 16 L13 13 Z" fill="#15121b" opacity="0.18" />
+          </svg>
+          <svg class="gfx-bezier bezier-1" viewBox="0 0 220 110" fill="none">
+            <path d="M12 88 C64 8, 148 102, 208 22" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.45" />
+            <line x1="12" y1="88" x2="54" y2="28" stroke="#ec4899" stroke-width="1" opacity="0.45" />
+            <circle cx="54" cy="28" r="3.5" fill="#fff" stroke="#ec4899" stroke-width="1.5" />
+            <rect x="8" y="84" width="8" height="8" rx="1.5" fill="#8b5cf6" />
+            <rect x="204" y="18" width="8" height="8" rx="1.5" fill="#ec4899" />
+          </svg>
+          <span class="gfx-ring ring-1"></span>
+          <span class="gfx-ring ring-2"></span>
 
-        <!-- Top Live Broadcast Rail -->
-        <header class="top-rail reveal reveal-1">
-          <div class="top-brand">
-            <span class="brand-dot" aria-hidden="true"></span>
-            <span class="brand-kicker">Vyntra Creative Studio</span>
-            <span class="brand-divider" aria-hidden="true">/</span>
-            <span class="brand-sub">Digital Marketing</span>
-          </div>
-
-          <div class="top-center" aria-hidden="true">
-            <span class="broadcast-code">CAMPAIGN 001</span>
-            <span class="broadcast-sep">&bull;</span>
-            <span class="broadcast-text" id="broadcastText">DOORS OPEN 01 JAN 2027</span>
-          </div>
-
-          <div class="top-meta">
-            <div class="status-pill">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span id="statusText">Launching &middot; 01 Jan 2027</span>
-            </div>
-            <time class="studio-clock" id="studioClock" aria-label="Current studio time IST">
-              --:--:-- IST
-            </time>
-          </div>
-        </header>
-
-        <!-- Asymmetric Editorial + Digital Marketing Interactive Stage -->
-        <div class="stage-grid">
-          <!-- Left Column: Brand Logo, Statement, Monumental Countdown & Waitlist -->
-          <div class="stage-left">
-            <div class="logo-lockup reveal reveal-2">
-              <img
-                src="assets/vyntra-logo.png"
-                alt="Vyntra Creative Studio"
-                class="brand-logo"
-                width="1234"
-                height="556"
-                fetchpriority="high"
-              />
-            </div>
-
-            <h1 id="hero-title" class="hero-title reveal reveal-2">
-              We turn attention into <em>unfair growth.</em>
-            </h1>
-
-            <p class="hero-copy reveal reveal-3" id="heroCopy">
-              Full-funnel digital marketing, scroll-stopping creative, and compounding search systems.
-              Our studio goes live on <strong>January 1, 2027</strong>.
-            </p>
-
-            <!-- Signature Editorial Countdown Ribbon + Live Orbital Seconds Dial -->
-            <div class="countdown-stage reveal reveal-3">
-              <div class="countdown-meta">
-                <span id="counterLabel">Counting down to go-live</span>
-                <span class="countdown-target" id="targetLabel">01 Jan 2027 &middot; 00:00 IST</span>
+          <!-- 1. Instagram-Style Post Card (Top-Left) -->
+          <article class="float-card card-ig-post" data-depth="18">
+            <div class="ig-head">
+              <span class="ig-avatar">V</span>
+              <div class="ig-meta">
+                <strong>vyntra.studio</strong>
+                <small>Sponsored &middot; Reel Cover</small>
               </div>
-
-              <div class="countdown-row" role="timer" aria-live="off" aria-label="Launch countdown">
-                <div class="unit-block">
-                  <span class="unit-num" id="days">00</span>
-                  <span class="unit-lbl">Days</span>
-                </div>
-
-                <span class="unit-slash" aria-hidden="true">/</span>
-
-                <div class="unit-block">
-                  <span class="unit-num" id="hours">00</span>
-                  <span class="unit-lbl">Hours</span>
-                </div>
-
-                <span class="unit-slash" aria-hidden="true">/</span>
-
-                <div class="unit-block">
-                  <span class="unit-num" id="minutes">00</span>
-                  <span class="unit-lbl">Minutes</span>
-                </div>
-
-                <div class="seconds-dial" aria-label="Seconds">
-                  <svg class="dial-svg" viewBox="0 0 112 112" aria-hidden="true">
-                    <circle class="dial-track" cx="56" cy="56" r="49" />
-                    <circle
-                      class="dial-progress"
-                      id="dialProgress"
-                      cx="56"
-                      cy="56"
-                      r="49"
-                      stroke-dasharray="307.88"
-                      stroke-dashoffset="307.88"
-                    />
-                  </svg>
-                  <div class="dial-inner">
-                    <span class="dial-num" id="seconds">00</span>
-                    <span class="dial-lbl">Sec</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Segmented Campaign Launch Runway -->
-              <div class="runway" id="runway">
-                <div class="runway-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
-                  <div class="runway-fill" id="progressFill">
-                    <span class="runway-spark" aria-hidden="true"></span>
-                  </div>
-                </div>
-                <div class="runway-steps">
-                  <span class="is-active">01 Strategy</span>
-                  <span class="is-active">02 Creative</span>
-                  <span class="is-active">03 Channels</span>
-                  <span id="runwayFinalLabel">04 Launch</span>
-                  <span class="runway-pct" id="progressPct">0%</span>
-                </div>
-              </div>
+              <span class="ig-dots">&bull;&bull;&bull;</span>
             </div>
+            <div class="ig-art">
+              <div class="ig-art-blob"></div>
+              <span class="ig-art-tag">BRAND DROP</span>
+              <p class="ig-art-title">Make<br /><em>Scrolls</em><br />Stop.</p>
+            </div>
+            <div class="ig-actions">
+              <span class="ig-icons">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="#ec4899"><path d="M12 21s-7-4.5-9.5-8.7C.6 8.9 2.4 5 6.4 5c2.2 0 3.7 1.2 4.6 2.5C11.9 6.2 13.4 5 15.6 5c4 0 5.8 3.9 3.9 7.3C19 16.5 12 21 12 21z"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15121b" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20l1-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#15121b" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#15121b" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+            </div>
+          </article>
 
-            <!-- Founding Roster Waitlist CTA -->
-            <div class="cta-block reveal reveal-4">
-              <form class="notify-form" id="notifyForm" novalidate>
-                <label for="notifyEmail" class="sr-only">Work email address</label>
-                <input
-                  type="email"
-                  id="notifyEmail"
-                  name="email"
-                  class="notify-input"
-                  placeholder="Enter your work email"
-                  autocomplete="email"
-                  required
-                />
-                <button type="submit" class="notify-btn" id="notifyBtn">
-                  <span>Reserve Launch Access</span>
-                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none">
-                    <path
-                      d="M3 8h10M9 4l4 4-4 4"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
-              </form>
-              <div class="cta-foot">
-                <p class="notify-feedback" id="notifyFeedback" role="status" aria-live="polite">
-                  Focus selected: <strong id="selectedServiceNote">Performance Ads</strong>
-                </p>
+          <!-- 2. Creative Branding Mockup Card (Top-Left Inner) -->
+          <article class="float-card card-branding" data-depth="12">
+            <div class="mini-label">BRAND KIT</div>
+            <div class="type-specimen">Aa</div>
+            <div class="swatch-row">
+              <span style="background:#15121b"></span>
+              <span style="background:#6d28d9"></span>
+              <span style="background:#a855f7"></span>
+              <span style="background:#ec4899"></span>
+              <span style="background:#f3ede2;border:1px solid #d9d0c3"></span>
+            </div>
+          </article>
+
+          <!-- 3. Smartphone Mockup Displaying Social Reel (Mid-Left) -->
+          <div class="float-card card-phone" data-depth="24">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="reel-bg"></div>
+              <span class="reel-badge">REEL &bull; 9:16</span>
+              <div class="reel-rail">
+                <span class="reel-ico heart">&hearts;</span>
+                <span class="reel-ico">&#128172;</span>
+                <span class="reel-ico">&#10148;</span>
+              </div>
+              <div class="reel-caption">
+                <strong>@vyntra.studio</strong>
+                <span>Visual storytelling &rarr;</span>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Interactive Digital Marketing Signal Deck -->
-          <aside
-            class="stage-right reveal reveal-4"
-            aria-label="Digital marketing capabilities preview"
-          >
-            <div class="signal-deck" id="signalDeck">
-              <div class="deck-header">
-                <div class="deck-title-group">
-                  <span class="deck-eyebrow">Service Blueprint</span>
-                  <span class="deck-count" id="deckCounter">01 / 04</span>
-                </div>
-                <span class="deck-badge">Q1 2027 Ready</span>
-              </div>
+          <!-- 4. Pinterest-Inspired Moodboard Collage (Bottom-Left) -->
+          <article class="float-card card-moodboard" data-depth="16">
+            <div class="mini-label-row">
+              <span class="mini-label">MOODBOARD</span>
+              <span class="pin-dot">PINNED</span>
+            </div>
+            <div class="mood-grid">
+              <div class="mood-tile t1"><span>BOLD</span></div>
+              <div class="mood-tile t2"></div>
+              <div class="mood-tile t3"></div>
+              <div class="mood-tile t4"><em>V</em></div>
+            </div>
+          </article>
 
-              <!-- Discipline Switcher Tabs -->
-              <div class="deck-tabs" role="tablist" aria-label="Digital marketing services">
-                <button
-                  type="button"
-                  role="tab"
-                  class="deck-tab is-active"
-                  aria-selected="true"
-                  data-service="ads"
-                >
-                  <span>01</span> Ads
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  class="deck-tab"
-                  aria-selected="false"
-                  data-service="social"
-                >
-                  <span>02</span> Social
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  class="deck-tab"
-                  aria-selected="false"
-                  data-service="seo"
-                >
-                  <span>03</span> SEO
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  class="deck-tab"
-                  aria-selected="false"
-                  data-service="cro"
-                >
-                  <span>04</span> CRO
-                </button>
-              </div>
+          <!-- 5. Floating Engagement Icon Pills -->
+          <div class="float-pill pill-like" data-depth="30">
+            <span class="heart-pulse">&hearts;</span> New Like
+          </div>
+          <div class="float-pill pill-comment" data-depth="26">
+            <span class="dot-v"></span> +142 Shares
+          </div>
+          <div class="float-pill pill-save" data-depth="22">
+            <span class="dot-p"></span> Saved to Board
+          </div>
 
-              <!-- Dynamic Service Card Body -->
-              <div class="deck-card" id="deckCard" role="tabpanel">
-                <div class="deck-visual" id="deckVisual" aria-hidden="true">
-                  <!-- Populated dynamically with crisp bespoke SVG signal graphics -->
-                </div>
-
-                <div class="deck-content">
-                  <p class="deck-kicker" id="deckKicker">PAID ACQUISITION ENGINE</p>
-                  <h2 class="deck-heading" id="deckHeading">Performance Ads</h2>
-                  <p class="deck-desc" id="deckDesc">
-                    High-intent campaign architecture across Meta, Google, and YouTube built to scale qualified demand.
-                  </p>
-
-                  <ul class="deck-tags" id="deckTags" aria-label="Included deliverables">
-                    <li>Meta &amp; Google Ads</li>
-                    <li>Creative Testing</li>
-                    <li>Full-Funnel Media</li>
-                  </ul>
-                </div>
-
-                <div class="deck-footer">
-                  <span class="deck-cycle-note">
-                    <span class="cycle-dot" aria-hidden="true"></span>
-                    Interactive preview
-                  </span>
-                  <button type="button" class="deck-select-btn" id="deckSelectBtn">
-                    Request this service &rarr;
-                  </button>
+          <!-- 6. Video Editing Timeline (Bottom-Left Inner) -->
+          <article class="float-card card-timeline" data-depth="14">
+            <div class="mini-label-row">
+              <span class="mini-label">REEL TIMELINE</span>
+              <span class="rec-tag">&bull; 4K 60</span>
+            </div>
+            <div class="tl-tracks">
+              <div class="tl-row">
+                <span class="tl-name">V1</span>
+                <div class="tl-bar-wrap">
+                  <span class="clip c-violet" style="width:48%"></span>
+                  <span class="clip c-pink" style="width:44%;left:52%"></span>
                 </div>
               </div>
+              <div class="tl-row">
+                <span class="tl-name">FX</span>
+                <div class="tl-bar-wrap">
+                  <span class="clip c-dark" style="width:30%;left:22%"></span>
+                  <span class="clip c-lav" style="width:34%;left:58%"></span>
+                </div>
+              </div>
+              <div class="tl-row">
+                <span class="tl-name">A1</span>
+                <div class="tl-bar-wrap">
+                  <span class="clip c-wave" style="width:94%"></span>
+                </div>
+              </div>
+              <span class="tl-playhead" aria-hidden="true"></span>
+            </div>
+          </article>
 
-              <!-- Auto-cycle hairline progress indicator -->
-              <div class="deck-timer" aria-hidden="true">
-                <div class="deck-timer-fill" id="deckTimerFill"></div>
+          <!-- 7. Social Media Content Calendar (Top-Right) -->
+          <article class="float-card card-calendar" data-depth="18">
+            <div class="mini-label-row">
+              <span class="mini-label">CONTENT CALENDAR</span>
+              <span class="cal-month">JAN 27</span>
+            </div>
+            <div class="cal-grid">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              <i class="is-v"></i><i></i><i class="is-p"></i><i></i><i class="is-v"></i><i class="is-d"></i><i></i>
+              <i></i><i class="is-p"></i><i class="is-v"></i><i></i><i class="is-d"></i><i></i><i class="is-p"></i>
+              <i class="is-d"></i><i></i><i class="is-v"></i><i class="is-p"></i><i></i><i class="is-v"></i><i></i>
+            </div>
+            <div class="cal-legend">
+              <span><b style="background:#7c3aed"></b>Reel</span>
+              <span><b style="background:#ec4899"></b>Post</span>
+              <span><b style="background:#15121b"></b>Launch</span>
+            </div>
+          </article>
+
+          <!-- 8. Google Ads Campaign Card (Top-Right Inner) -->
+          <article class="float-card card-gads" data-depth="13">
+            <div class="mini-label-row">
+              <span class="mini-label">GOOGLE ADS</span>
+              <span class="active-chip">ACTIVE</span>
+            </div>
+            <div class="ads-bars">
+              <div class="ads-item">
+                <span>Search</span>
+                <div class="ads-track"><i style="width:86%;background:linear-gradient(90deg,#6d28d9,#a855f7)"></i></div>
+              </div>
+              <div class="ads-item">
+                <span>Display</span>
+                <div class="ads-track"><i style="width:68%;background:linear-gradient(90deg,#a855f7,#ec4899)"></i></div>
+              </div>
+              <div class="ads-item">
+                <span>YouTube</span>
+                <div class="ads-track"><i style="width:76%;background:#15121b"></i></div>
               </div>
             </div>
-          </aside>
+          </article>
+
+          <!-- 9. Laptop Screen Creative Dashboard Mockup (Mid-Right) -->
+          <div class="float-card card-laptop" data-depth="22">
+            <div class="laptop-screen">
+              <div class="lap-chrome">
+                <span></span><span></span><span></span>
+                <small>vyntra / analytics</small>
+              </div>
+              <div class="lap-body">
+                <div class="lap-stats">
+                  <div><small>REACH</small><b>&#8599; Live</b></div>
+                  <div><small>SEO</small><b>Rising</b></div>
+                </div>
+                <svg class="lap-chart" viewBox="0 0 180 54" fill="none">
+                  <defs>
+                    <linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="lgStroke" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#7c3aed" />
+                      <stop offset="1" stop-color="#ec4899" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M4 46 C34 42, 48 28, 82 26 C114 24, 134 12, 176 6 L176 52 L4 52 Z" fill="url(#lg1)" />
+                  <path d="M4 46 C34 42, 48 28, 82 26 C114 24, 134 12, 176 6" stroke="url(#lgStroke)" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="176" cy="6" r="3.5" fill="#ec4899" />
+                </svg>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+
+          <!-- 10. SEO Analytics Card (Bottom-Right) -->
+          <article class="float-card card-seo" data-depth="15">
+            <div class="mini-label-row">
+              <span class="mini-label">SEO GROWTH</span>
+              <span class="trend-up">&#8599; Organic</span>
+            </div>
+            <div class="seo-bars">
+              <i style="height:28%"></i>
+              <i style="height:40%"></i>
+              <i style="height:36%"></i>
+              <i style="height:56%"></i>
+              <i style="height:68%"></i>
+              <i style="height:82%;background:linear-gradient(180deg,#ec4899,#7c3aed)"></i>
+              <i style="height:96%;background:linear-gradient(180deg,#6d28d9,#15121b)"></i>
+            </div>
+          </article>
+
+          <!-- 11. Digital Ad Creative Mockup (Lower-Right Edge) -->
+          <article class="float-card card-ad-creative" data-depth="20">
+            <span class="ad-pill">AD CREATIVE</span>
+            <p class="ad-headline">Stand Out.<br />Convert More.</p>
+            <span class="ad-cta">Explore &rarr;</span>
+          </article>
+
+          <!-- 12. Performance Graph Card (Top-Center-Left subtle) -->
+          <article class="float-card card-graph" data-depth="11">
+            <div class="mini-label-row">
+              <span class="mini-label">CAMPAIGN ROAS</span>
+            </div>
+            <svg viewBox="0 0 120 34" fill="none">
+              <path d="M2 30 Q24 26, 42 18 T86 12 T118 4" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" />
+              <circle cx="86" cy="12" r="2.8" fill="#ec4899" />
+              <circle cx="118" cy="4" r="3" fill="#6d28d9" />
+            </svg>
+          </article>
         </div>
 
-        <!-- Bottom Kinetic Services Marquee + Studio Info -->
-        <footer class="bottom-rail reveal reveal-5">
-          <div class="marquee" aria-label="Digital marketing capabilities">
-            <div class="marquee-track">
-              <span>Performance Ads</span><i aria-hidden="true">&diams;</i>
-              <span>Brand Strategy</span><i aria-hidden="true">&diams;</i>
-              <span>Content &amp; Social</span><i aria-hidden="true">&diams;</i>
-              <span>SEO Architecture</span><i aria-hidden="true">&diams;</i>
-              <span>Creative Direction</span><i aria-hidden="true">&diams;</i>
-              <span>Conversion &amp; CRO</span><i aria-hidden="true">&diams;</i>
-              <span>Analytics &amp; Funnels</span><i aria-hidden="true">&diams;</i>
-              <!-- Duplicate track for seamless loop -->
-              <span aria-hidden="true">Performance Ads</span><i aria-hidden="true">&diams;</i>
-              <span aria-hidden="true">Brand Strategy</span><i aria-hidden="true">&diams;</i>
-              <span aria-hidden="true">Content &amp; Social</span><i aria-hidden="true">&diams;</i>
-              <span aria-hidden="true">SEO Architecture</span><i aria-hidden="true">&diams;</i>
-              <span aria-hidden="true">Creative Direction</span><i aria-hidden="true">&diams;</i>
-              <span aria-hidden="true">Conversion &amp; CRO</span><i aria-hidden="true">&diams;</i>
-              <span aria-hidden="true">Analytics &amp; Funnels</span><i aria-hidden="true">&diams;</i>
+        <!-- =======================================================
+             TOP NAVIGATION STRIP
+        ======================================================== -->
+        <header class="top-bar reveal reveal-1">
+          <div class="top-logo-mini">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>VYNTRA</span>
+          </div>
+
+          <div class="top-status">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>Digital Marketing &bull; Branding &bull; Social Media</span>
+          </div>
+
+          <time class="top-clock" id="studioClock" aria-label="Studio time IST">--:--:-- IST</time>
+        </header>
+
+        <!-- =======================================================
+             CENTER HERO ATTRACTION (Frosted bright legibility halo)
+        ======================================================== -->
+        <div class="hero-center">
+          <div class="hero-halo" aria-hidden="true"></div>
+
+          <!-- Launch Announcement Pill -->
+          <div class="launch-badge reveal reveal-1" id="launchBadge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span id="launchBadgeText">OFFICIALLY LAUNCHING 01.01.2027</span>
+          </div>
+
+          <!-- Actual Vyntra Creative Studio Logo Lockup -->
+          <div class="brand-lockup reveal reveal-2">
+            <img
+              src="assets/vyntra-logo-dark.png"
+              alt="Vyntra Creative Studio"
+              class="vyntra-logo"
+              width="1234"
+              height="556"
+              fetchpriority="high"
+            />
+            <p class="brand-tagline">
+              &ldquo;Creativity Meets Strategy. Your Brand&rsquo;s Next Chapter Begins Here.&rdquo;
+            </p>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 id="main-headline" class="main-headline reveal reveal-3">
+            Something <span class="gradient-word">Creative</span> Is Coming.
+          </h1>
+
+          <!-- Supporting Copy -->
+          <p class="hero-subtext reveal reveal-3" id="heroSubtext">
+            We&rsquo;re building something extraordinary for brands ready to stand out,
+            connect and grow in the digital world.
+          </p>
+
+          <!-- Large Animated Countdown Timer: DAYS : HOURS : MINUTES : SECONDS -->
+          <div class="countdown-shell reveal reveal-4" role="timer" aria-live="off" aria-label="Countdown to January 1, 2027">
+            <div class="cd-card">
+              <span class="cd-num" id="days">00</span>
+              <span class="cd-lbl">Days</span>
+            </div>
+
+            <span class="cd-colon" aria-hidden="true">:</span>
+
+            <div class="cd-card">
+              <span class="cd-num" id="hours">00</span>
+              <span class="cd-lbl">Hours</span>
+            </div>
+
+            <span class="cd-colon" aria-hidden="true">:</span>
+
+            <div class="cd-card">
+              <span class="cd-num" id="minutes">00</span>
+              <span class="cd-lbl">Minutes</span>
+            </div>
+
+            <span class="cd-colon" aria-hidden="true">:</span>
+
+            <div class="cd-card is-accent">
+              <span class="cd-num" id="seconds">00</span>
+              <span class="cd-lbl">Seconds</span>
             </div>
           </div>
 
-          <div class="footer-meta">
-            <a href="mailto:hello@vyntrastudio.com" class="footer-link">hello@vyntrastudio.com</a>
-            <span class="footer-sep" aria-hidden="true">&middot;</span>
-            <span class="copyright">&copy; 2027 Vyntra</span>
+          <!-- Early Access Signup -->
+          <div class="signup-area reveal reveal-5">
+            <form class="signup-form" id="notifyForm" novalidate>
+              <label for="notifyEmail" class="sr-only">Email address</label>
+              <input
+                type="email"
+                id="notifyEmail"
+                name="email"
+                placeholder="Enter your email for launch access"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" id="notifyBtn">
+                <span>Notify Me</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </form>
+            <p class="signup-feedback" id="notifyFeedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- =======================================================
+             BOTTOM AGENCY STRIP
+        ======================================================== -->
+        <footer class="bottom-bar reveal reveal-5">
+          <div class="marquee" aria-label="Services">
+            <div class="marquee-track">
+              <span>Digital Marketing</span><i aria-hidden="true">&#10022;</i>
+              <span>Creative Branding</span><i aria-hidden="true">&#10022;</i>
+              <span>Social Media Management</span><i aria-hidden="true">&#10022;</i>
+              <span>Instagram Reels</span><i aria-hidden="true">&#10022;</i>
+              <span>Meta &amp; Google Ads</span><i aria-hidden="true">&#10022;</i>
+              <span>SEO Strategy</span><i aria-hidden="true">&#10022;</i>
+              <span>Content Creation</span><i aria-hidden="true">&#10022;</i>
+              <span aria-hidden="true">Digital Marketing</span><i aria-hidden="true">&#10022;</i>
+              <span aria-hidden="true">Creative Branding</span><i aria-hidden="true">&#10022;</i>
+              <span aria-hidden="true">Social Media Management</span><i aria-hidden="true">&#10022;</i>
+              <span aria-hidden="true">Instagram Reels</span><i aria-hidden="true">&#10022;</i>
+              <span aria-hidden="true">Meta &amp; Google Ads</span><i aria-hidden="true">&#10022;</i>
+              <span aria-hidden="true">SEO Strategy</span><i aria-hidden="true">&#10022;</i>
+              <span aria-hidden="true">Content Creation</span><i aria-hidden="true">&#10022;</i>
+            </div>
+          </div>
+
+          <div class="bottom-meta">
+            <a href="mailto:hello@vyntrastudio.com">hello@vyntrastudio.com</a>
+            <span>&middot;</span>
+            <span>&copy; 2027 Vyntra Creative Studio</span>
           </div>
         </footer>
       </section>
