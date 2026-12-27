@@ -3,144 +3,191 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vyntra Creative Studio — Launching 01.01.2027</title>
+    <title>Vyntra Creative Studio — Launching January 1, 2027</title>
     <meta
       name="description"
-      content="Vyntra Creative Studio — Digital marketing, creative branding, and social media management. Officially launching January 1, 2027."
+      content="Vyntra Creative Studio — Digital marketing, brand storytelling, and growth systems. Launching January 1, 2027."
     />
-    <meta name="theme-color" content="#f2ece3" />
+    <meta name="theme-color" content="#2d0e13" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="paper-grain" aria-hidden="true"></div>
-
-    <div class="page-frame">
-      <!-- Quiet Editorial Masthead -->
-      <header class="masthead">
-        <a href="#top" class="masthead-brand" aria-label="Vyntra Creative Studio home">
-          <img
-            src="assets/vyntra-logo-oxblood.png"
-            alt="Vyntra Creative Studio"
-            class="masthead-logo"
-            width="1234"
-            height="556"
-          />
-        </a>
-
-        <p class="masthead-mid">
-          Digital Marketing &middot; Creative Branding &middot; Social Media
-        </p>
-
-        <div class="masthead-right">
-          <span class="masthead-date" id="mastheadDate">01.01.2027</span>
-          <a href="mailto:hello@vyntrastudio.com" class="masthead-link">hello@vyntrastudio.com</a>
+    <main class="launch-shell">
+      <section class="launch-hero" aria-labelledby="launch-heading">
+        <!-- Layered atmospheric background -->
+        <div class="bg-base" aria-hidden="true"></div>
+        <div class="bg-spotlight" id="bgSpotlight" aria-hidden="true"></div>
+        <div class="bg-rings" aria-hidden="true">
+          <span class="ring ring-1"></span>
+          <span class="ring ring-2"></span>
         </div>
-      </header>
+        <div class="bg-grain" aria-hidden="true"></div>
 
-      <main id="top" class="single-main">
-        <!-- =========================================================
-             SINGLE HERO SECTION — Warm Cotton Paper + Oxblood Ink
-        ========================================================== -->
-        <section class="hero" aria-labelledby="hero-heading">
-          <p class="hero-kicker reveal r1" id="launchLabel">
-            OFFICIALLY LAUNCHING 01.01.2027
+        <!-- Subtle editorial corner registration marks -->
+        <span class="crop-mark crop-tl" aria-hidden="true"></span>
+        <span class="crop-mark crop-tr" aria-hidden="true"></span>
+        <span class="crop-mark crop-bl" aria-hidden="true"></span>
+        <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+        <!-- Top studio rail -->
+        <header class="top-rail reveal reveal-1">
+          <div class="rail-brand">
+            <span class="rail-dot" aria-hidden="true"></span>
+            <span class="rail-label">Digital Marketing Studio</span>
+          </div>
+
+          <div class="rail-meta">
+            <div class="status-pill" id="statusPill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="statusText">Launching &middot; 01 Jan 2027</span>
+            </div>
+            <time class="studio-clock" id="studioClock" aria-label="Local studio time IST">
+              --:--:-- IST
+            </time>
+          </div>
+        </header>
+
+        <!-- Focal centerpiece -->
+        <div class="hero-center">
+          <p class="eyebrow reveal reveal-2">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span id="eyebrowText">Chapter One &middot; 01 . 01 . 2027</span>
+            <span class="eyebrow-rule" aria-hidden="true"></span>
           </p>
 
-          <div class="hero-logo-wrap reveal r1">
+          <div class="logo-stage reveal reveal-2">
             <img
-              src="assets/vyntra-logo-oxblood.png"
+              src="assets/vyntra-logo.png"
               alt="Vyntra Creative Studio"
-              class="hero-logo"
+              class="brand-logo"
               width="1234"
               height="556"
               fetchpriority="high"
             />
           </div>
 
-          <p class="hero-quote reveal r2">
-            &ldquo;Creativity meets strategy. Your brand&rsquo;s next chapter begins here.&rdquo;
-          </p>
-
-          <h1 id="hero-heading" class="hero-title reveal r2">
-            Something <em>creative</em> is coming.
+          <h1 id="launch-heading" class="headline reveal reveal-3">
+            Bold digital growth, crafted to <em>move people.</em>
           </h1>
 
-          <p class="hero-desc reveal r3" id="heroDesc">
-            We&rsquo;re building something thoughtful for brands ready to stand out,
-            connect and grow in the digital world.
+          <p class="subcopy reveal reveal-3" id="subcopy">
+            Strategy, paid media, and brand storytelling built for ambitious companies.
+            We officially open our doors on <strong>January 1, 2027</strong>.
           </p>
 
-          <!-- Clean Ruled Editorial Countdown Strip -->
-          <div class="countdown-rule reveal r3" role="timer" aria-live="off" aria-label="Countdown to January 1, 2027">
-            <div class="cd-cell">
-              <span class="cd-value" id="days">00</span>
-              <span class="cd-unit">Days</span>
+          <!-- Architectural Countdown Clock -->
+          <div class="countdown-block reveal reveal-4">
+            <div class="countdown-caption">
+              <span id="counterLabel">Counting down to launch</span>
+              <span class="caption-date" id="targetLabel">01 Jan 2027 &middot; 00:00 IST</span>
             </div>
-            <div class="cd-cell">
-              <span class="cd-value" id="hours">00</span>
-              <span class="cd-unit">Hours</span>
+
+            <div class="countdown-grid" role="timer" aria-live="off" aria-label="Launch countdown">
+              <div class="time-card">
+                <div class="time-value-wrap">
+                  <span class="time-value" id="days">00</span>
+                </div>
+                <span class="time-unit">Days</span>
+              </div>
+
+              <span class="time-sep" aria-hidden="true">:</span>
+
+              <div class="time-card">
+                <div class="time-value-wrap">
+                  <span class="time-value" id="hours">00</span>
+                </div>
+                <span class="time-unit">Hours</span>
+              </div>
+
+              <span class="time-sep" aria-hidden="true">:</span>
+
+              <div class="time-card">
+                <div class="time-value-wrap">
+                  <span class="time-value" id="minutes">00</span>
+                </div>
+                <span class="time-unit">Minutes</span>
+              </div>
+
+              <span class="time-sep" aria-hidden="true">:</span>
+
+              <div class="time-card is-seconds">
+                <div class="time-value-wrap">
+                  <span class="time-value" id="seconds">00</span>
+                </div>
+                <span class="time-unit">Seconds</span>
+              </div>
             </div>
-            <div class="cd-cell">
-              <span class="cd-value" id="minutes">00</span>
-              <span class="cd-unit">Minutes</span>
-            </div>
-            <div class="cd-cell is-seconds">
-              <span class="cd-value" id="seconds">00</span>
-              <span class="cd-unit">Seconds</span>
+
+            <!-- Launch runway progress bar -->
+            <div class="progress-wrap" id="progressWrap">
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+                <div class="progress-fill" id="progressFill">
+                  <span class="progress-spark" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="progress-labels">
+                <span id="progressStartLabel">Final stretch</span>
+                <span id="progressPct">0% to go-live</span>
+              </div>
             </div>
           </div>
 
-          <div class="countdown-meta reveal r4">
-            <span id="countdownCaption">Counting down to launch</span>
-            <time id="studioClock">--:--:-- IST</time>
-          </div>
-
-          <!-- Minimal Letterpress Email Signup -->
-          <div class="notify-block reveal r4">
+          <!-- Early access CTA -->
+          <div class="notify-wrap reveal reveal-5">
             <form class="notify-form" id="notifyForm" novalidate>
-              <label for="notifyEmail" class="sr-only">Email address</label>
+              <label for="notifyEmail" class="sr-only">Email address for launch notification</label>
               <input
                 type="email"
                 id="notifyEmail"
                 name="email"
-                placeholder="Your email address"
+                class="notify-input"
+                placeholder="Enter your work email for early access"
                 autocomplete="email"
                 required
               />
-              <button type="submit" id="notifyBtn">
+              <button type="submit" class="notify-btn" id="notifyBtn">
                 <span>Notify me</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none">
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </button>
             </form>
-            <p class="notify-note" id="notifyFeedback" role="status" aria-live="polite">
-              Leave your email and we&rsquo;ll send a single note when we open on January 1.
-            </p>
+            <p class="notify-feedback" id="notifyFeedback" role="status" aria-live="polite"></p>
           </div>
-        </section>
-      </main>
-
-      <!-- Clean Studio Footer -->
-      <footer class="footer">
-        <div class="footer-services">
-          <span>Digital Marketing</span>
-          <span class="dot">&middot;</span>
-          <span>Creative Branding</span>
-          <span class="dot">&middot;</span>
-          <span>Social Media Management</span>
-          <span class="dot">&middot;</span>
-          <span>Paid Ads &amp; SEO</span>
         </div>
 
-        <div class="footer-copy">
-          &copy; 2027 Vyntra Creative Studio
-        </div>
-      </footer>
-    </div>
+        <!-- Bottom studio rail -->
+        <footer class="bottom-rail reveal reveal-5">
+          <ul class="services-list" aria-label="Core digital marketing services">
+            <li>Brand Strategy</li>
+            <li class="sep" aria-hidden="true">&middot;</li>
+            <li>Performance Ads</li>
+            <li class="sep" aria-hidden="true">&middot;</li>
+            <li>Content &amp; Social</li>
+            <li class="sep" aria-hidden="true">&middot;</li>
+            <li>SEO &amp; Analytics</li>
+          </ul>
+
+          <div class="footer-right">
+            <a href="mailto:hello@vyntrastudio.com" class="footer-link">hello@vyntrastudio.com</a>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span class="copyright">&copy; 2027 Vyntra Creative Studio</span>
+          </div>
+        </footer>
+      </section>
+    </main>
 
     <script src="script.js"></script>
   </body>

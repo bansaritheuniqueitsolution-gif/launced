@@ -1,130 +1,213 @@
 /**
- * Vyntra Creative Studio — Launch Countdown
- * Target: 1 January 2027 (00:00 IST)
+ * Vyntra Creative Studio — Launch / Countdown Section Config
+ *
+ * Update `launchDate` to change the target date.
+ * - Future date (default): counts DOWN to launch, then auto-flips to counting UP once live.
+ * - Past date (e.g. '2026-01-01T00:00:00+05:30'): immediately counts UP (time since launch).
  */
-const LAUNCH_DATE = "2027-01-01T00:00:00+05:30";
-const TIMEZONE = "Asia/Kolkata";
-const STORAGE_KEY = "vyntra_notify_email";
+const VYNTRA_CONFIG = {
+  launchDate: "2027-01-01T00:00:00+05:30",
+  runwayStartDate: "2026-12-01T00:00:00+05:30",
+  timezone: "Asia/Kolkata",
+  timezoneShort: "IST",
+  storageKey: "vyntra_early_access_email",
+};
 
-const launchMs = new Date(LAUNCH_DATE).getTime();
+const launchMs = new Date(VYNTRA_CONFIG.launchDate).getTime();
+const runwayStartMs = new Date(VYNTRA_CONFIG.runwayStartDate).getTime();
 
 const els = {
   days: document.getElementById("days"),
   hours: document.getElementById("hours"),
   minutes: document.getElementById("minutes"),
   seconds: document.getElementById("seconds"),
-  clock: document.getElementById("studioClock"),
-  caption: document.getElementById("countdownCaption"),
-  launchLabel: document.getElementById("launchLabel"),
-  mastheadDate: document.getElementById("mastheadDate"),
-  heroDesc: document.getElementById("heroDesc"),
-  form: document.getElementById("notifyForm"),
-  email: document.getElementById("notifyEmail"),
-  btn: document.getElementById("notifyBtn"),
-  feedback: document.getElementById("notifyFeedback"),
+  statusText: document.getElementById("statusText"),
+  counterLabel: document.getElementById("counterLabel"),
+  targetLabel: document.getElementById("targetLabel"),
+  eyebrowText: document.getElementById("eyebrowText"),
+  subcopy: document.getElementById("subcopy"),
+  studioClock: document.getElementById("studioClock"),
+  progressWrap: document.getElementById("progressWrap"),
+  progressBar: document.getElementById("progressBar"),
+  progressFill: document.getElementById("progressFill"),
+  progressStartLabel: document.getElementById("progressStartLabel"),
+  progressPct: document.getElementById("progressPct"),
+  bgSpotlight: document.getElementById("bgSpotlight"),
+  notifyForm: document.getElementById("notifyForm"),
+  notifyEmail: document.getElementById("notifyEmail"),
+  notifyBtn: document.getElementById("notifyBtn"),
+  notifyFeedback: document.getElementById("notifyFeedback"),
 };
 
-const prev = { days: null, hours: null, minutes: null, seconds: null };
+const prevValues = { days: null, hours: null, minutes: null, seconds: null };
 
-function pad(n) {
-  return String(n).padStart(2, "0");
+function pad(value, minDigits = 2) {
+  return String(value).padStart(minDigits, "0");
 }
 
-function updateDigit(key, text) {
+function formatLaunchLabel(ms) {
+  const date = new Date(ms);
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: VYNTRA_CONFIG.timezone,
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).formatToParts(date);
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.day} ${map.month} ${map.year}`;
+}
+
+function formatEyebrowDate(ms) {
+  const date = new Date(ms);
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: VYNTRA_CONFIG.timezone,
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).formatToParts(date);
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.day} . ${map.month} . ${map.year}`;
+}
+
+function setDigit(key, text) {
   const el = els[key];
-  if (!el || prev[key] === text) return;
-  prev[key] = text;
+  if (!el || prevValues[key] === text) return;
+  prevValues[key] = text;
   el.textContent = text;
   el.classList.remove("tick");
+  // Force reflow so the subtle vertical tick animation replays cleanly
   void el.offsetWidth;
   el.classList.add("tick");
 }
 
 function updateClock(nowMs) {
   try {
-    const t = new Intl.DateTimeFormat("en-GB", {
-      timeZone: TIMEZONE,
+    const formatted = new Intl.DateTimeFormat("en-GB", {
+      timeZone: VYNTRA_CONFIG.timezone,
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
       hour12: false,
     }).format(new Date(nowMs));
-    els.clock.textContent = `${t} IST`;
+    els.studioClock.textContent = `${formatted} ${VYNTRA_CONFIG.timezoneShort}`;
   } catch {
-    els.clock.textContent = `${new Date(nowMs).toTimeString().slice(0, 8)} IST`;
+    els.studioClock.textContent = new Date(nowMs).toTimeString().slice(0, 8);
   }
 }
 
-function tick() {
+function updateCountdown() {
   const now = Date.now();
   const diff = launchMs - now;
   const isLive = diff <= 0;
-  const totalSec = Math.floor(Math.abs(diff) / 1000);
+  const absMs = Math.abs(diff);
 
-  updateDigit("days", pad(Math.floor(totalSec / 86400)));
-  updateDigit("hours", pad(Math.floor((totalSec % 86400) / 3600)));
-  updateDigit("minutes", pad(Math.floor((totalSec % 3600) / 60)));
-  updateDigit("seconds", pad(totalSec % 60));
+  const totalSeconds = Math.floor(absMs / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  setDigit("days", pad(days));
+  setDigit("hours", pad(hours));
+  setDigit("minutes", pad(minutes));
+  setDigit("seconds", pad(seconds));
+
+  const prettyDate = formatLaunchLabel(launchMs);
+  els.eyebrowText.textContent = `${isLive ? "Live Since" : "Chapter One"} · ${formatEyebrowDate(launchMs)}`;
 
   if (isLive) {
-    els.launchLabel.textContent = "OPEN FOR BUSINESS · SINCE 01.01.2027";
-    els.mastheadDate.textContent = "Live";
-    els.caption.textContent = "Live since January 1, 2027";
-    els.heroDesc.textContent =
-      "Vyntra Creative Studio is officially open — partnering with brands ready to stand out, connect and grow.";
+    els.statusText.textContent = `Live Since · ${prettyDate}`;
+    els.counterLabel.textContent = "Building brands & growth for";
+    els.targetLabel.textContent = `Started ${prettyDate} · 00:00 ${VYNTRA_CONFIG.timezoneShort}`;
+    els.subcopy.innerHTML =
+      `Strategy, paid media, and brand storytelling built for ambitious companies. ` +
+      `Officially live since <strong>${prettyDate}</strong>.`;
+    els.progressWrap.hidden = true;
+  } else {
+    els.statusText.textContent = `Launching · ${prettyDate}`;
+    els.counterLabel.textContent = "Counting down to launch";
+    els.targetLabel.textContent = `${prettyDate} · 00:00 ${VYNTRA_CONFIG.timezoneShort}`;
+    els.progressWrap.hidden = false;
+
+    const totalRunway = Math.max(1, launchMs - runwayStartMs);
+    const elapsed = Math.min(Math.max(0, now - runwayStartMs), totalRunway);
+    const pct = (elapsed / totalRunway) * 100;
+    const rounded = Math.min(99.9, pct).toFixed(1);
+
+    els.progressFill.style.width = `${pct.toFixed(2)}%`;
+    els.progressBar.setAttribute("aria-valuenow", String(Math.round(pct)));
+    els.progressStartLabel.textContent = days <= 1 ? "Final hours" : `${days} days remaining`;
+    els.progressPct.textContent = `${rounded}% to go-live`;
   }
 
   updateClock(now);
 }
 
-/* Email signup persisted in localStorage */
-function restoreSignup() {
+// Gentle pointer spotlight on desktop pointers
+if (window.matchMedia("(pointer: fine)").matches && els.bgSpotlight) {
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      const x = ((e.clientX / window.innerWidth) * 100).toFixed(2);
+      const y = ((e.clientY / window.innerHeight) * 100).toFixed(2);
+      els.bgSpotlight.style.setProperty("--mx", `${x}%`);
+      els.bgSpotlight.style.setProperty("--my", `${y}%`);
+    },
+    { passive: true }
+  );
+}
+
+// Early-access form handling with localStorage persistence
+function restoreSavedSignup() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return;
-    els.email.value = saved;
-    els.feedback.className = "notify-note is-success";
-    els.feedback.textContent = `Thanks — we'll write to ${saved} on January 1.`;
-    els.btn.querySelector("span").textContent = "Added";
+    const saved = localStorage.getItem(VYNTRA_CONFIG.storageKey);
+    if (saved) {
+      els.notifyEmail.value = saved;
+      els.notifyFeedback.textContent = `You’re on the list — we’ll reach out to ${saved} on launch day.`;
+      els.notifyFeedback.className = "notify-feedback is-success";
+      els.notifyBtn.querySelector("span").textContent = "Joined";
+    }
   } catch {
-    // Storage unavailable
+    // Storage unavailable; fail silently
   }
 }
 
-els.form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const address = els.email.value.trim();
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address);
+els.notifyForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const email = els.notifyEmail.value.trim();
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 
-  if (!ok) {
-    els.form.classList.add("is-invalid");
-    els.feedback.className = "notify-note is-error";
-    els.feedback.textContent = "Please enter a valid email address.";
-    els.email.focus();
+  if (!valid) {
+    els.notifyForm.classList.add("is-invalid");
+    els.notifyFeedback.textContent = "Please enter a valid email address.";
+    els.notifyFeedback.className = "notify-feedback is-error";
+    els.notifyEmail.focus();
     return;
   }
 
-  els.form.classList.remove("is-invalid");
+  els.notifyForm.classList.remove("is-invalid");
   try {
-    localStorage.setItem(STORAGE_KEY, address);
+    localStorage.setItem(VYNTRA_CONFIG.storageKey, email);
   } catch {
-    // Ignore storage quota errors
+    // Ignore storage quota / privacy errors
   }
 
-  els.feedback.className = "notify-note is-success";
-  els.feedback.textContent = `Thanks — we'll write to ${address} on January 1.`;
-  els.btn.querySelector("span").textContent = "Added";
+  els.notifyFeedback.textContent = `You’re on the list — we’ll reach out to ${email} on launch day.`;
+  els.notifyFeedback.className = "notify-feedback is-success";
+  els.notifyBtn.querySelector("span").textContent = "Joined";
 });
 
-els.email.addEventListener("input", () => {
-  els.form.classList.remove("is-invalid");
-  if (els.feedback.classList.contains("is-error")) {
-    els.feedback.className = "notify-note";
-    els.feedback.textContent =
-      "Leave your email and we’ll send a single note when we open on January 1.";
+els.notifyEmail.addEventListener("input", () => {
+  els.notifyForm.classList.remove("is-invalid");
+  if (els.notifyFeedback.classList.contains("is-error")) {
+    els.notifyFeedback.textContent = "";
+    els.notifyFeedback.className = "notify-feedback";
   }
 });
 
-restoreSignup();
-tick();
-setInterval(tick, 1000);
+// Boot
+restoreSavedSignup();
+updateCountdown();
+setInterval(updateCountdown, 1000);
